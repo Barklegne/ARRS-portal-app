@@ -24,6 +24,16 @@ export const shadows = {
     android: { elevation: 2 },
     default: {},
   }),
+  /**
+   * Imagery-led raised surfaces (store product cards): a step deeper than
+   * `card` so photographic tiles feel lifted off the canvas, still well
+   * short of the hero's presence.
+   */
+  raised: Platform.select<ViewStyle>({
+    ios: ios(0.09, 14, 6),
+    android: { elevation: 3 },
+    default: {},
+  }),
   /** Immersive surfaces (hero, store) — imagery carries most of the depth. */
   hero: Platform.select<ViewStyle>({
     ios: ios(0.14, 22, 10),

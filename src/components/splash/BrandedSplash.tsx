@@ -31,16 +31,18 @@ import splashBackground from '@/assets/images/splash-background.png';
  * than a finished screen popping in.
  */
 const TIMELINE = {
-  backdrop: { delay: 0, duration: 1000 },
-  branding: { delay: 200, duration: 920 },
-  event: { delay: 850, duration: 620 },
-  footer: { delay: 1300, duration: 520 },
-  contentExit: { delay: 2350, duration: 420 },
-  canvasExit: { delay: 2550, duration: 560 },
+  backdrop: { delay: 0, duration: 900 },
+  branding: { delay: 150, duration: 850 },
+  event: { delay: 750, duration: 560 },
+  footer: { delay: 1150, duration: 500 },
+  // ~1.95s of splash, then a ~half-second layered handoff into Home — long
+  // enough to land as intentional, never long enough to feel like waiting.
+  contentExit: { delay: 1950, duration: 460 },
+  canvasExit: { delay: 2130, duration: 520 },
 } as const;
 
 /** With Reduce Motion on, content appears immediately, holds, and fades. */
-const REDUCED_TIMELINE = { hold: 1100, exit: 260 } as const;
+const REDUCED_TIMELINE = { hold: 1400, exit: 280 } as const;
 
 interface BrandedSplashProps {
   meeting: Meeting;
@@ -147,7 +149,7 @@ export function BrandedSplash({ meeting, onExitStart, onFinish }: BrandedSplashP
     <Animated.View
       style={[styles.container, canvasStyle]}
       accessibilityViewIsModal
-      accessibilityLabel={`${meeting.name}, ${meeting.city}, ${meeting.dateRange}`}
+      accessibilityLabel={`ARRS Portal. ${meeting.edition}, ${meeting.city}, ${meeting.dateRange}`}
     >
       <Animated.View style={[StyleSheet.absoluteFill, backdropStyle]}>
         <Image

@@ -21,6 +21,7 @@ import { HomeHeader } from '@/components/home/HomeHeader';
 import { QuickAccess } from '@/components/home/QuickAccess';
 import { StoreBanner } from '@/components/home/StoreBanner';
 import { homeContent } from '@/data/mockMeetingData';
+import { unreadNotificationCount } from '@/data/mockNotificationsData';
 import { colors, contentBottomPadding, screenPadding, sectionGap, spacing } from '@/theme';
 import type { FeaturedSession } from '@/types/meeting';
 
@@ -45,7 +46,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  const { meeting, attendee, featured, quickAccess, continueWatching, cme, explore, store } =
+  const { portal, meeting, attendee, featured, quickAccess, continueWatching, cme, explore, store } =
     homeContent;
 
   const scrollY = useSharedValue(0);
@@ -104,7 +105,11 @@ export default function HomeScreen() {
         contentInsetAdjustmentBehavior="never"
       >
         <Reveal index={1}>
-          <Greeting firstName={attendee.firstName} dayLabel={meeting.dayLabel} />
+          <Greeting
+            firstName={attendee.firstName}
+            eventLine={`${meeting.name} Annual Meeting`}
+            dayLabel={meeting.dayLabel}
+          />
         </Reveal>
 
         <Reveal index={2}>
@@ -175,8 +180,9 @@ export default function HomeScreen() {
 
         <Reveal index={0}>
           <HomeHeader
-            meeting={meeting}
+            portal={portal}
             attendee={attendee}
+            showsUnread={unreadNotificationCount > 0}
             onSearchPress={() => router.push('/search')}
             onProfilePress={() => router.push('/profile')}
           />

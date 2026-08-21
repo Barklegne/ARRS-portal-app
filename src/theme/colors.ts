@@ -47,6 +47,13 @@ export const colors = {
   violet600: '#5C55A8',
   goldSoft: '#F9F1DC',
 
+  /**
+   * The store's product-photography surface — sampled from the warm studio
+   * backdrop baked into the merchandise assets, so `contain` letterboxing
+   * blends seamlessly. Never a general background.
+   */
+  cream: '#F8EFE4',
+
   // Canvas & light surfaces
   paper: '#F8F9FB',
   /** Lower-canvas tone: a barely-warm paper the page settles into. */

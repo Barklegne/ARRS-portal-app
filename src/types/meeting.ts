@@ -9,6 +9,16 @@ import type { Href } from 'expo-router';
  * real asset is a data change rather than a component change.
  */
 
+/**
+ * The product itself. "ARRS Portal" is the application; a Meeting (like
+ * "ARRS 2026") is the current event hosted inside it — the masthead and
+ * splash identify the portal, event surfaces identify the meeting.
+ */
+export interface Portal {
+  /** Product name — "ARRS Portal". */
+  name: string;
+}
+
 export interface Meeting {
   /** Display name, e.g. "ARRS 2026". */
   name: string;
@@ -117,6 +127,34 @@ export interface StoreTeaser {
   image?: ImageSourcePropType;
 }
 
+/** One purchasable item in the store's collection grid. */
+export interface StoreProduct {
+  id: string;
+  name: string;
+  /** Display price ("$32") — formatting is the API's job in production. */
+  price: string;
+  /** Studio product photography on the shared warm-cream backdrop. */
+  image: ImageSourcePropType;
+}
+
+/** The store's hero merchandise item — the editorial feature card. */
+export interface StoreFeaturedProduct extends StoreProduct {
+  /** Small gold-accented collection label ("ARRS 2026 COLLECTION"). */
+  eyebrow: string;
+  ctaLabel: string;
+}
+
+/** Everything the Store screen renders. In production, one API response. */
+export interface StoreContent {
+  title: string;
+  subtitle: string;
+  featured: StoreFeaturedProduct;
+  collectionTitle: string;
+  products: StoreProduct[];
+  /** The closing exclusivity note ("ARRS 2026 · Pittsburgh"). */
+  footer: { line: string; note: string };
+}
+
 /** Mock scaffolding for the search prototype. */
 export interface SearchContent {
   placeholder: string;
@@ -124,8 +162,22 @@ export interface SearchContent {
   categories: { id: string; title: string; detail: string; icon: 'monitor' | 'mic' | 'book-open' | 'file-text'; href: Href }[];
 }
 
+/** One attendee notification in the portal's lightweight inbox. */
+export interface NotificationItem {
+  id: string;
+  /** Small tracked category line, e.g. "Up next", "Schedule update". */
+  eyebrow: string;
+  title: string;
+  detail: string;
+  icon: 'clock' | 'calendar' | 'award' | 'layers';
+  unread: boolean;
+  /** Where tapping the row lands after the sheet dismisses. */
+  href?: Href;
+}
+
 /** Everything Home renders. In production this is one API response. */
 export interface HomeContent {
+  portal: Portal;
   meeting: Meeting;
   attendee: Attendee;
   featured: FeaturedSession[];

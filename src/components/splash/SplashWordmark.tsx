@@ -42,7 +42,7 @@ export function SplashWordmark({ progress, reduceMotion }: SplashWordmarkProps) 
       </Animated.View>
 
       <Animated.Text style={[styles.wordmark, wordmarkStyle]} accessibilityRole="header">
-        ARRS
+        ARRS Portal
       </Animated.Text>
 
       <Animated.Text style={[styles.society, societyStyle]}>
@@ -73,16 +73,15 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
   },
+  // The product wordmark: mixed-case "ARRS Portal" at display weight — a
+  // product name, not a poster — with a restrained tracking that keeps the
+  // capitals institutional.
   wordmark: {
     fontFamily: fontFamily.sans,
-    fontSize: 52,
-    lineHeight: 58,
+    fontSize: 38,
+    lineHeight: 44,
     fontWeight: '700',
-    // Institutional tracking — wide enough to read as an identity, short of
-    // poster territory; the equal left padding optically re-centres the
-    // trailing letter's tracking.
-    letterSpacing: 6,
-    paddingLeft: 6,
+    letterSpacing: 0.4,
     color: colors.ink900,
     marginTop: spacing.lg,
   },

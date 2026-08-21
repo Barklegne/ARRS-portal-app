@@ -6,29 +6,38 @@ import { ArrsMark } from '@/components/common/ArrsMark';
 import { PressableScale } from '@/components/common/PressableScale';
 import { useDevMenu } from '@/components/dev/DevMenu';
 import { colors, radius, shadows, spacing, typography } from '@/theme';
-import type { Attendee, Meeting } from '@/types/meeting';
+import type { Attendee, Portal } from '@/types/meeting';
 
 const AVATAR_SIZE = 40;
 const SEARCH_SIZE = 38;
 const ACTION_HIT = 44;
 
 interface HomeHeaderProps {
-  meeting: Meeting;
+  portal: Portal;
   attendee: Attendee;
+  /** Shows the small gold unread dot on the avatar's edge. */
+  showsUnread?: boolean;
   onSearchPress: () => void;
   onProfilePress: () => void;
 }
 
 /**
- * The Home masthead: the conference lockup on the left; search and the
- * attendee's photograph on the right. The controls sit on near-invisible
- * material — a translucent seat, a hairline, the faintest shadow — so the
- * ARRS identity stays the strongest element in the row.
+ * The global masthead: the ARRS Portal product lockup on the left; search
+ * and the attendee's photograph on the right. The product — not the current
+ * meeting — owns this row; event identity lives in the content below. The
+ * controls sit on near-invisible material — a translucent seat, a hairline,
+ * the faintest shadow — so the ARRS identity stays the strongest element.
  *
  * In development builds only, a long-press on the lockup opens the developer
  * sheet; a 4px dot beside the wordmark is its only visible hint.
  */
-export function HomeHeader({ meeting, attendee, onSearchPress, onProfilePress }: HomeHeaderProps) {
+export function HomeHeader({
+  portal,
+  attendee,
+  showsUnread = false,
+  onSearchPress,
+  onProfilePress,
+}: HomeHeaderProps) {
   const devMenu = useDevMenu();
 
   return (
@@ -38,14 +47,14 @@ export function HomeHeader({ meeting, attendee, onSearchPress, onProfilePress }:
         onLongPress={__DEV__ ? devMenu.open : undefined}
         delayLongPress={400}
         accessibilityRole="header"
-        accessibilityLabel={`${meeting.name}, ${meeting.city}, ${meeting.dateRange}`}
+        accessibilityLabel={portal.name}
       >
         {/* Optically nudged: the mark's visual mass sits a hair high against
             the wordmark's cap height. */}
         <View style={styles.mark}>
           <ArrsMark size={22} />
         </View>
-        <Text style={styles.title}>{meeting.name}</Text>
+        <Text style={styles.title}>{portal.name}</Text>
         {__DEV__ && <View style={styles.devDot} />}
       </PressableScale>
 
@@ -65,7 +74,11 @@ export function HomeHeader({ meeting, attendee, onSearchPress, onProfilePress }:
           scaleTo={0.95}
           style={styles.avatarSeat}
           accessibilityRole="button"
-          accessibilityLabel={`Your profile, ${attendee.firstName}`}
+          accessibilityLabel={
+            showsUnread
+              ? `Your profile, ${attendee.firstName}, unread notifications`
+              : `Your profile, ${attendee.firstName}`
+          }
           hitSlop={spacing.xs}
         >
           <View style={styles.avatarClip}>
@@ -82,6 +95,9 @@ export function HomeHeader({ meeting, attendee, onSearchPress, onProfilePress }:
               </View>
             )}
           </View>
+          {/* Unread notifications: the app's quiet gold presence language, on
+              the avatar's edge — never a red numeric badge. */}
+          {showsUnread && <View style={styles.unreadDot} />}
         </PressableScale>
       </View>
     </View>
@@ -163,6 +179,19 @@ const styles = StyleSheet.create({
     backgroundColor: colors.mistPressed,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  // The paper-coloured ring separates the dot from the photograph so it
+  // reads as a badge, not an artifact in the image.
+  unreadDot: {
+    position: 'absolute',
+    top: -1,
+    right: -1,
+    width: 12,
+    height: 12,
+    borderRadius: radius.pill,
+    backgroundColor: colors.gold500,
+    borderWidth: 2,
+    borderColor: colors.paper,
   },
   avatarInitial: {
     ...typography.headline,

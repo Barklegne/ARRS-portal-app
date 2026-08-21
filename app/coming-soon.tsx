@@ -30,11 +30,13 @@ export default function ComingSoonScreen() {
     description?: string;
   }>();
 
+  // A registry entry supplies the designed content; explicit title/description
+  // params override it (the store titles its entry per product this way).
   const registry = id ? comingSoonContent[id] : undefined;
-  const entry = registry ?? {
-    ...comingSoonFallback,
-    title: title ?? comingSoonFallback.title,
-    description: description ?? comingSoonFallback.description,
+  const entry = {
+    ...(registry ?? comingSoonFallback),
+    ...(title ? { title } : null),
+    ...(description ? { description } : null),
   };
   const accent = accentPalette[entry.accent];
 
@@ -44,17 +46,28 @@ export default function ComingSoonScreen() {
     setNotified((current) => !current);
   };
 
+  /**
+   * Deep links (and state restoration) can land here as the app's base route
+   * with no history — then this renders full-screen instead of as a sheet,
+   * so the close must fall back to Home rather than popping nothing.
+   */
+  const close = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
+
+  // As an iOS sheet the card already sits below the status bar, so the row
+  // needs only breathing room; a cold-start base route (no history) renders
+  // full-screen and needs the real inset to clear the clock.
+  const presentedAsSheet = Platform.OS === 'ios' && router.canGoBack();
+  const topPadding = presentedAsSheet ? spacing.xl : insets.top + spacing.md;
+
   return (
-    <View
-      style={[
-        styles.screen,
-        { paddingTop: Platform.OS === 'ios' ? spacing.xl : insets.top + spacing.md },
-      ]}
-    >
+    <View style={[styles.screen, { paddingTop: topPadding }]}>
       <View style={styles.topRow}>
         <Text style={styles.eyebrow}>Coming soon</Text>
         <Pressable
-          onPress={() => router.back()}
+          onPress={close}
           style={({ pressed }) => [styles.closeButton, pressed && styles.closePressed]}
           accessibilityRole="button"
           accessibilityLabel="Close"

@@ -34,7 +34,9 @@ export default function SearchScreen() {
       ]}
     >
       <Reveal index={0}>
-        <Text style={styles.modalTitle}>{`Search ${meeting.name}`}</Text>
+        {/* Search is scoped to the active conference, so the sheet names the
+            meeting — the masthead already names the portal. */}
+        <Text style={styles.modalTitle}>{`Search ${meeting.name} Annual Meeting`}</Text>
 
         <View style={styles.fieldRow}>
           <View style={[styles.field, focused && styles.fieldFocused]}>
@@ -54,7 +56,7 @@ export default function SearchScreen() {
               selectionColor={colors.blue600}
               autoFocus
               returnKeyType="search"
-              accessibilityLabel={`Search ${meeting.name}`}
+              accessibilityLabel={`Search ${meeting.name} Annual Meeting`}
             />
             {query.length > 0 && (
               <Pressable

@@ -26,6 +26,7 @@ import {
   type ScheduleFilters,
 } from '@/components/schedule/scheduleFilters';
 import { homeContent } from '@/data/mockMeetingData';
+import { unreadNotificationCount } from '@/data/mockNotificationsData';
 import { scheduleContent } from '@/data/mockScheduleData';
 import {
   colors,
@@ -56,7 +57,7 @@ export default function ScheduleScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  const { meeting, attendee } = homeContent;
+  const { portal, attendee } = homeContent;
   const { days, defaultDayId } = scheduleContent;
 
   const [selectedDayId, setSelectedDayId] = useState(defaultDayId);
@@ -212,8 +213,9 @@ export default function ScheduleScreen() {
 
         <Reveal index={0}>
           <HomeHeader
-            meeting={meeting}
+            portal={portal}
             attendee={attendee}
+            showsUnread={unreadNotificationCount > 0}
             onSearchPress={() => router.push('/search')}
             onProfilePress={() => router.push('/profile')}
           />

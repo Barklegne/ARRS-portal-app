@@ -8,6 +8,12 @@ import type { HomeContent } from '@/types/meeting';
  * the data layer only — no component touches a literal.
  */
 export const homeContent: HomeContent = {
+  // The product: the persistent masthead and splash identify the portal;
+  // "ARRS 2026" below names the current event hosted inside it.
+  portal: {
+    name: 'ARRS Portal',
+  },
+
   meeting: {
     name: 'ARRS 2026',
     edition: '2026 Annual Meeting',

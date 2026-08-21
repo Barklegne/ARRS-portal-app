@@ -10,7 +10,7 @@ import type { ExploreAccent } from '@/types/meeting';
 type ComingSoonIcon =
   | 'compass' | 'cpu' | 'calendar' | 'monitor' | 'users' | 'file-text'
   | 'help-circle' | 'coffee' | 'award' | 'briefcase' | 'heart' | 'mic'
-  | 'book-open' | 'trending-up' | 'star';
+  | 'book-open' | 'trending-up' | 'star' | 'shopping-bag' | 'tag' | 'package';
 
 export interface ComingSoonEntry {
   icon: ComingSoonIcon;
@@ -38,6 +38,20 @@ export const comingSoonFallback: ComingSoonEntry = {
 };
 
 export const comingSoonContent: Record<string, ComingSoonEntry> = {
+  // Store product detail — call sites override title/description per product.
+  'store-product': {
+    icon: 'shopping-bag',
+    accent: 'gold',
+    title: 'ARRS Store',
+    description:
+      'Part of the official ARRS 2026 Pittsburgh collection, available at the meeting ' +
+      'and online.',
+    highlights: [
+      { icon: 'tag', label: 'Sizes, colors, and availability' },
+      { icon: 'package', label: 'On-site pickup at the ARRS Store' },
+    ],
+    note: 'Checkout opens with the full store experience.',
+  },
   'featured-topic': {
     icon: 'cpu',
     accent: 'blue',

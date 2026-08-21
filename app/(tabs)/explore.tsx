@@ -26,6 +26,7 @@ import { TrendingResearch } from '@/components/explore/TrendingResearch';
 import { HomeHeader } from '@/components/home/HomeHeader';
 import { exploreContent } from '@/data/mockExploreData';
 import { homeContent } from '@/data/mockMeetingData';
+import { unreadNotificationCount } from '@/data/mockNotificationsData';
 import { colors, contentBottomPadding, screenPadding, sectionGap, spacing, typography } from '@/theme';
 import type { ExploreRecommendedSession } from '@/types/meeting';
 
@@ -48,7 +49,7 @@ export default function ExploreScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  const { meeting, attendee } = homeContent;
+  const { portal, attendee } = homeContent;
   const {
     title,
     subtitle,
@@ -246,8 +247,9 @@ export default function ExploreScreen() {
 
         <Reveal index={0}>
           <HomeHeader
-            meeting={meeting}
+            portal={portal}
             attendee={attendee}
+            showsUnread={unreadNotificationCount > 0}
             onSearchPress={() => router.push('/search')}
             onProfilePress={() => router.push('/profile')}
           />
