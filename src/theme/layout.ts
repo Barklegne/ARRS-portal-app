@@ -3,7 +3,7 @@
  * must keep their content clear of it.
  */
 export const tabBarMetrics = {
-  height: 62,
+  height: 58,
   /** Gap between the capsule and the screen edges / home indicator. */
   inset: 12,
   horizontalMargin: 16,

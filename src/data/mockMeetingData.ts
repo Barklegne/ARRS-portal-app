@@ -74,6 +74,7 @@ export const homeContent: HomeContent = {
       title: 'My Schedule',
       subtitle: '3 sessions today',
       icon: 'calendar',
+      accent: 'blue',
       href: '/schedule',
     },
     {
@@ -81,6 +82,7 @@ export const homeContent: HomeContent = {
       title: 'Find a Room',
       subtitle: 'Floorplans & maps',
       icon: 'map-pin',
+      accent: 'teal',
       href: '/room-map',
     },
   ],
@@ -119,6 +121,7 @@ export const homeContent: HomeContent = {
       detail: '412',
       detailLabel: '412 available',
       icon: 'monitor',
+      accent: 'blue',
       href: '/explore',
     },
     {
@@ -127,6 +130,7 @@ export const homeContent: HomeContent = {
       detail: '1,860',
       detailLabel: '1,860 posters',
       icon: 'book-open',
+      accent: 'teal',
       href: '/explore',
     },
     {
@@ -134,6 +138,7 @@ export const homeContent: HomeContent = {
       title: 'Abstracts',
       detailLabel: 'Browse meeting research',
       icon: 'list',
+      accent: 'gold',
       href: '/explore',
     },
   ],

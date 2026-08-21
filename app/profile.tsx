@@ -41,9 +41,13 @@ export default function ProfileScreen() {
     { id: 'settings', title: 'Settings', icon: 'settings' },
   ];
 
-  const openRow = () => {
+  const openRow = (row: ProfileRow) => {
     router.back();
-    router.push('/more');
+    if (row.id === 'schedule') {
+      router.push('/schedule');
+    } else {
+      router.navigate({ pathname: '/coming-soon', params: { title: row.title } });
+    }
   };
 
   const confirmSignOut = () => {
@@ -100,7 +104,7 @@ export default function ProfileScreen() {
           {rows.map((row, index) => (
             <Pressable
               key={row.id}
-              onPress={openRow}
+              onPress={() => openRow(row)}
               style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
               accessibilityRole="button"
               accessibilityLabel={row.detail ? `${row.title}, ${row.detail}` : row.title}

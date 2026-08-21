@@ -23,10 +23,11 @@ const MARKER_COL_WIDTH = 20;
 const ROW_GAP = spacing.lg;
 /**
  * Distance from a row's top to its marker's centre — aligned with the centre
- * of a default card's first title line (card padding + half a line). Time
- * labels centre on the same axis; this shared constant is the alignment.
+ * of a default card's first title line (card padding 16 + half an 18px
+ * line). Time labels centre on the same axis; this shared constant is the
+ * alignment.
  */
-const MARKER_CENTER = 26;
+const MARKER_CENTER = 25;
 const RAIL_WIDTH = 1;
 
 interface ScheduleTimelineProps {

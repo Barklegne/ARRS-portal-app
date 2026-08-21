@@ -1,9 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { ContourWash } from '@/components/common/ContourWash';
 import { PressableScale } from '@/components/common/PressableScale';
 import { surfaceStyles } from '@/components/common/Surface';
-import { colors, spacing, typography } from '@/theme';
+import { accentPalette, colors, radius, spacing, typography } from '@/theme';
 import type { QuickAccessItem } from '@/types/meeting';
 
 interface QuickAccessProps {
@@ -14,8 +15,8 @@ interface QuickAccessProps {
 /**
  * The attendee's two highest-value shortcuts, sitting directly under the
  * hero without a heading — they read as part of the "right now" cluster.
- * Elevated utility tiles: white surfaces, monochrome glyphs, a value line
- * instead of decoration. No chevrons, no icon badges.
+ * Elevated utility tiles carrying the same accent seats and contour wash as
+ * Explore's discovery grid, so the shortcut language is one system app-wide.
  */
 export function QuickAccess({ items, onSelect }: QuickAccessProps) {
   return (
@@ -28,6 +29,8 @@ export function QuickAccess({ items, onSelect }: QuickAccessProps) {
 }
 
 function QuickAccessTile({ item, onPress }: { item: QuickAccessItem; onPress: () => void }) {
+  const accent = accentPalette[item.accent ?? 'blue'];
+
   return (
     <PressableScale
       onPress={onPress}
@@ -36,7 +39,15 @@ function QuickAccessTile({ item, onPress }: { item: QuickAccessItem; onPress: ()
       accessibilityRole="button"
       accessibilityLabel={`${item.title}, ${item.subtitle}`}
     >
-      <Feather name={item.icon} size={20} color={colors.ink700} />
+      {/* The wash clips inside its own rounded layer so the card's iOS
+          shadow — which overflow:hidden would swallow — stays intact. */}
+      <View style={styles.washClip} pointerEvents="none">
+        <ContourWash color={accent.glyph} height={36} />
+      </View>
+
+      <View style={[styles.iconSeat, { backgroundColor: accent.seat }]}>
+        <Feather name={item.icon} size={17} color={accent.glyph} />
+      </View>
       <View>
         <Text style={styles.title} numberOfLines={1}>
           {item.title}
@@ -57,9 +68,24 @@ const styles = StyleSheet.create({
   tile: {
     flex: 1,
     padding: spacing.lg,
+    // The foot is the contour band's reserved lane — the wash stays
+    // dominant without ever running through the subtitle.
+    paddingBottom: spacing['3xl'],
     gap: spacing.md,
-    minHeight: 96,
+    minHeight: 104,
     justifyContent: 'space-between',
+  },
+  washClip: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+  },
+  iconSeat: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
     ...typography.headline,

@@ -92,6 +92,8 @@ export interface ExploreDestination {
   /** Spoken alongside the title for screen readers. */
   detailLabel?: string;
   icon: 'monitor' | 'book-open' | 'list';
+  /** Decorative icon voice from the shared accent palette. */
+  accent?: ExploreAccent;
   href: Href;
 }
 
@@ -101,6 +103,8 @@ export interface QuickAccessItem {
   title: string;
   subtitle: string;
   icon: 'calendar' | 'map-pin';
+  /** Decorative icon voice from the shared accent palette. */
+  accent?: ExploreAccent;
   href: Href;
 }
 
@@ -194,4 +198,111 @@ export interface ScheduleContent {
   days: ScheduleDay[];
   /** Day open on first visit — the approved Wednesday demo state. */
   defaultDayId: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Explore                                                             */
+/* ------------------------------------------------------------------ */
+
+/** One chip in the Explore topic row. */
+export interface ExploreTopic {
+  id: string;
+  label: string;
+}
+
+/** The Featured Today editorial hero. */
+export interface ExploreFeaturedTopic {
+  id: string;
+  /** Status line above the title, e.g. "Featured today". */
+  eyebrow: string;
+  title: string;
+  /** Supporting line, e.g. "Explore 6 sessions shaping what's next". */
+  description: string;
+  /** Metadata beside the avatar stack, e.g. "14 speakers". */
+  speakerCount: string;
+  /** Faces shown in the overlapping stack. */
+  speakers: Speaker[];
+  /** Count folded into the stack's trailing "+N" seat. */
+  extraSpeakers: number;
+  ctaLabel: string;
+  /** Editorial artwork; composed behind a directional scrim. */
+  artwork?: ImageSourcePropType;
+}
+
+/** Accent voice of one discovery tile. Decorative only — never interactive. */
+export type ExploreAccent = 'blue' | 'teal' | 'violet' | 'gold';
+
+/** One of the four primary discovery tiles in the Explore grid. */
+export interface ExploreCategoryTile {
+  id: string;
+  title: string;
+  /** Supporting count/description, e.g. "412 sessions". */
+  detail: string;
+  icon: 'calendar' | 'monitor' | 'users' | 'file-text';
+  accent: ExploreAccent;
+  /** Small overlapping faces (the Speakers tile). */
+  speakers?: Speaker[];
+  /** Count folded into the avatar strip's "+N" seat. */
+  extraSpeakers?: number;
+}
+
+/** The Key Case Challenge feature banner. */
+export interface CaseChallengeTeaser {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  /** X-ray artwork; cropped to its imagery — native UI owns all copy. */
+  artwork?: ImageSourcePropType;
+}
+
+/**
+ * A discovery pick in the Recommended rail. Shaped as a full schedule
+ * session so the shared Session Details screen renders it unchanged.
+ */
+export interface ExploreRecommendedSession extends ScheduleSession {
+  /** Editorial day line for the details screen, e.g. "Wednesday, April 15". */
+  dayTitle: string;
+  /** Pre-formatted card meta pair, e.g. ["2:30 PM", "Room 204"]. */
+  meta: [string, string];
+}
+
+/** One compact editorial card in the Trending research rail. */
+export interface ResearchHighlight {
+  id: string;
+  /** Status line, e.g. "Most viewed". */
+  flag: string;
+  title: string;
+  /** Content kind, e.g. "Online Poster". */
+  kind: string;
+  /** Subject area, e.g. "Artificial Intelligence". */
+  topic: string;
+  artwork?: ImageSourcePropType;
+  /** Which side of the artwork survives the square thumbnail crop. */
+  artworkFocus?: 'left' | 'right';
+}
+
+/** A row in the More to Explore grouped list. */
+export interface ExploreListDestination {
+  id: string;
+  title: string;
+  description: string;
+  icon: 'map' | 'users' | 'coffee' | 'award' | 'briefcase' | 'heart';
+  /** Real route when one exists (floorplans); others open the placeholder. */
+  href?: Href;
+}
+
+/** Everything Explore renders. In production this is one API response. */
+export interface ExploreContent {
+  title: string;
+  subtitle: string;
+  searchPlaceholder: string;
+  topics: ExploreTopic[];
+  featured: ExploreFeaturedTopic;
+  categories: ExploreCategoryTile[];
+  challenge: CaseChallengeTeaser;
+  recommended: ExploreRecommendedSession[];
+  research: ResearchHighlight[];
+  popularSpeakers: Speaker[];
+  more: ExploreListDestination[];
 }

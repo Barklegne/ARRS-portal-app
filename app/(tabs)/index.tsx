@@ -124,19 +124,33 @@ export default function HomeScreen() {
         {/* The Store sits early as the page's photographic break between the
             utility cluster and the educational content below. */}
         <Reveal index={4}>
-          <StoreBanner teaser={store} onPress={() => router.push('/more')} />
+          <StoreBanner teaser={store} onPress={() => router.push('/store')} />
         </Reveal>
 
         <Reveal index={5}>
           <ContinueWatchingCard
             item={continueWatching}
             onResume={() => router.push('/player')}
-            onOptions={() => router.push('/more')}
+            onOptions={() =>
+              router.navigate({
+                pathname: '/coming-soon',
+                params: {
+                  title: 'Watch options',
+                  description:
+                    'Saving, sharing, and playback settings arrive with the full media library.',
+                },
+              })
+            }
           />
         </Reveal>
 
         <Reveal index={6}>
-          <CMEProgressCard cme={cme} onContinue={() => router.push('/more')} />
+          <CMEProgressCard
+            cme={cme}
+            onContinue={() =>
+              router.navigate({ pathname: '/coming-soon', params: { id: 'claim-credit' } })
+            }
+          />
         </Reveal>
 
         <Reveal index={7}>

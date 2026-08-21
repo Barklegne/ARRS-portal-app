@@ -8,9 +8,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/common/Button';
 import { Reveal } from '@/components/common/Reveal';
 import { SpeakerAvatar } from '@/components/schedule/SpeakerAvatar';
+import { exploreContent } from '@/data/mockExploreData';
 import { scheduleContent } from '@/data/mockScheduleData';
 import { colors, radius, screenPadding, shadows, spacing, typography } from '@/theme';
-import type { ScheduleDay, ScheduleSession } from '@/types/meeting';
+import type { ScheduleSession } from '@/types/meeting';
 
 type FeatherName = React.ComponentProps<typeof Feather>['name'];
 
@@ -18,18 +19,25 @@ const FALLBACK_DESCRIPTION =
   'A focused ARRS 2026 session. The full abstract, learning objectives, and faculty ' +
   'disclosures will appear here when the meeting program is finalized.';
 
-/** Resolves the routed session and its meeting day; falls back to Up Next. */
-function findSession(id?: string): { session: ScheduleSession; day: ScheduleDay } {
+/**
+ * Resolves the routed session — from the schedule or from Explore's
+ * recommendations, which are schedule-shaped for exactly this reason — plus
+ * its editorial day line. Falls back to Up Next for an unknown id.
+ */
+function findSession(id?: string): { session: ScheduleSession; dayTitle: string } {
   for (const day of scheduleContent.days) {
     const session = day.sessions.find((entry) => entry.id === id);
-    if (session) return { session, day };
+    if (session) return { session, dayTitle: day.title };
   }
+  const recommended = exploreContent.recommended.find((entry) => entry.id === id);
+  if (recommended) return { session: recommended, dayTitle: recommended.dayTitle };
+
   const fallbackDay =
     scheduleContent.days.find((day) => day.id === scheduleContent.defaultDayId) ??
     scheduleContent.days[0];
   const fallbackSession =
     fallbackDay.sessions.find((entry) => entry.status === 'up-next') ?? fallbackDay.sessions[0];
-  return { session: fallbackSession, day: fallbackDay };
+  return { session: fallbackSession, dayTitle: fallbackDay.title };
 }
 
 /**
@@ -43,7 +51,7 @@ export default function SessionScreen() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id?: string }>();
 
-  const { session, day } = findSession(id);
+  const { session, dayTitle } = findSession(id);
   const [saved, setSaved] = useState(session.saved);
 
   const completed = session.status === 'completed';
@@ -112,7 +120,7 @@ export default function SessionScreen() {
         {/* The facts: when and where, in one quiet grouped surface. */}
         <Reveal index={1}>
           <View style={styles.factGroup}>
-            <FactRow icon="calendar" label={day.title} />
+            <FactRow icon="calendar" label={dayTitle} />
             <FactRow
               icon="clock"
               label={`${session.startTime} · ${session.durationMinutes} min`}

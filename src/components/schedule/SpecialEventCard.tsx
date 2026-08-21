@@ -48,21 +48,23 @@ export function SpecialEventCard({
         )}
       </View>
 
-      <View style={styles.detailRow}>
-        <View style={styles.detailText}>
-          <SessionMetaRow room={session.room} durationMinutes={session.durationMinutes} />
-          {session.sponsor && (
-            <Text style={styles.sponsor} numberOfLines={1}>
-              {session.sponsor}
-            </Text>
-          )}
-        </View>
+      {/* Status shares the compact meta line; the sponsor gets the card's
+          full width on its own row, so long sponsorship lines never collide
+          with the badge or clip behind it. */}
+      <View style={styles.metaLine}>
+        <SessionMetaRow room={session.room} durationMinutes={session.durationMinutes} />
         {completed ? (
           <CompletedTag />
         ) : (
           <Feather name="chevron-right" size={18} color={colors.textTertiary} />
         )}
       </View>
+
+      {session.sponsor && (
+        <Text style={styles.sponsor} numberOfLines={1}>
+          {session.sponsor}
+        </Text>
+      )}
     </PressableScale>
   );
 }
@@ -74,7 +76,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.hairline,
     padding: spacing.lg,
-    gap: spacing.sm,
+    gap: spacing.sm - 2,
     ...shadows.card,
   },
   cardCompleted: {
@@ -94,14 +96,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.sm,
   },
-  detailRow: {
+  // Wraps when room + duration + badge outgrow the card (long room names),
+  // dropping the badge to its own line instead of overflowing the surface.
+  metaLine: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: spacing.md,
-  },
-  detailText: {
-    flex: 1,
     gap: spacing.xs,
   },
   sponsor: {

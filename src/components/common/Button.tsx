@@ -6,7 +6,7 @@ import { colors, radius, spacing, typography } from '@/theme';
 
 type FeatherName = React.ComponentProps<typeof Feather>['name'];
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'gold';
 
 interface ButtonProps {
   label: string;
@@ -22,13 +22,14 @@ interface ButtonProps {
 }
 
 /**
- * The app's three action levels.
+ * The app's action levels.
  *
  * - primary   — solid ink (white on dark surfaces). One per experience, at most.
  * - secondary — quiet mist containment.
- * - tertiary  — bare text in the interaction blue; no container at all.
- *
- * Gold is never an interaction colour, so no variant uses it.
+ * - tertiary  — bare quiet text; no container at all.
+ * - gold      — the ARRS signature reserved for the single highest-priority
+ *               contextual action (the featured-session hero CTA). Scarce by
+ *               design: gold never becomes a general interaction colour.
  */
 export function Button({
   label,
@@ -82,6 +83,11 @@ const PALETTES: Record<ButtonVariant, Record<'light' | 'dark', { background: str
   tertiary: {
     light: { background: 'transparent', label: colors.ink700 },
     dark: { background: 'transparent', label: colors.onDarkSecondary },
+  },
+  // Deep ink on gold500 measures ~9.8:1 — readable outdoors and dimmed.
+  gold: {
+    light: { background: colors.gold500, label: colors.ink900 },
+    dark: { background: colors.gold500, label: colors.ink900 },
   },
 };
 

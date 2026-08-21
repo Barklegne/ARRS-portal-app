@@ -73,6 +73,14 @@ export default function RootLayout() {
                   name="room-map"
                   options={{ presentation: 'modal', headerShown: false }}
                 />
+                <Stack.Screen
+                  name="coming-soon"
+                  options={{ presentation: 'modal', headerShown: false }}
+                />
+                <Stack.Screen
+                  name="speaker"
+                  options={{ presentation: 'modal', headerShown: false }}
+                />
               </Stack>
 
               {!splashComplete && (

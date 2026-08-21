@@ -68,7 +68,7 @@ function DevSheet({
     { label: 'Home', icon: 'home', go: () => router.navigate('/') },
     { label: 'Schedule', icon: 'calendar', go: () => router.navigate('/schedule') },
     { label: 'Explore', icon: 'compass', go: () => router.navigate('/explore') },
-    { label: 'More', icon: 'more-horizontal', go: () => router.navigate('/more') },
+    { label: 'Store', icon: 'shopping-bag', go: () => router.navigate('/store') },
   ];
 
   return (

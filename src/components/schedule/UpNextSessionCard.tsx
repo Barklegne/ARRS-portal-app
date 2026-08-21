@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.blueHairline,
     padding: spacing.lg,
-    gap: spacing.sm,
+    gap: spacing.sm - 2,
     ...shadows.card,
     shadowColor: colors.blue700,
     shadowOpacity: 0.1,
@@ -116,13 +116,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     paddingLeft: DOT_LANE,
-    marginTop: spacing.xs,
+    marginTop: 2,
   },
   speakerText: {
     flex: 1,
   },
+  // Secondary-strong: a step below the title so the two never compete.
   speakerName: {
-    ...typography.headline,
+    ...typography.footnote,
+    fontWeight: '600',
     color: colors.textPrimary,
   },
   speakerOrg: {
@@ -132,7 +134,7 @@ const styles = StyleSheet.create({
   },
   actionRow: {
     alignItems: 'flex-end',
-    marginTop: spacing.xs,
+    marginTop: 2,
   },
   detailsButton: {
     height: 34,

@@ -3,8 +3,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { surfaceStyles } from '@/components/common/Surface';
-import { colors, spacing, typography } from '@/theme';
+import { accentPalette, colors, radius, spacing, typography } from '@/theme';
 import type { ExploreDestination } from '@/types/meeting';
+
+const ICON_SEAT = 30;
 
 interface ExploreARRSProps {
   destinations: ExploreDestination[];
@@ -59,7 +61,7 @@ function ExploreRow({
       {/* Inset divider: the rule starts under the copy, not the glyph. */}
       {showDivider && <View style={styles.divider} />}
 
-      <Feather name={destination.icon} size={18} color={colors.ink700} />
+      <IconSeat destination={destination} />
       <Text style={styles.title}>{destination.title}</Text>
       {destination.detail && <Text style={styles.detail}>{destination.detail}</Text>}
       <Feather name="chevron-right" size={16} color={colors.textTertiary} />
@@ -67,7 +69,17 @@ function ExploreRow({
   );
 }
 
-const DIVIDER_INSET = spacing.lg + 18 + spacing.md;
+/** Accented icon seat — the same voice as Explore's discovery tiles. */
+function IconSeat({ destination }: { destination: ExploreDestination }) {
+  const accent = accentPalette[destination.accent ?? 'blue'];
+  return (
+    <View style={[styles.iconSeat, { backgroundColor: accent.seat }]}>
+      <Feather name={destination.icon} size={15} color={accent.glyph} />
+    </View>
+  );
+}
+
+const DIVIDER_INSET = spacing.lg + ICON_SEAT + spacing.md;
 
 const styles = StyleSheet.create({
   group: {
@@ -78,7 +90,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     paddingHorizontal: spacing.lg,
-    minHeight: 54,
+    minHeight: 56,
+  },
+  iconSeat: {
+    width: ICON_SEAT,
+    height: ICON_SEAT,
+    borderRadius: radius.sm - 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   divider: {
     position: 'absolute',

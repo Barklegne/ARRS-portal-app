@@ -134,7 +134,7 @@ export function SessionTitleRow({
       ) : (
         <View style={[styles.titleDot, { backgroundColor: dotColor }]} />
       )}
-      <Text style={[styles.title, muted && styles.mutedText]} numberOfLines={3}>
+      <Text style={[styles.title, muted && styles.mutedText]} numberOfLines={2}>
         {title}
       </Text>
     </View>
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.hairline,
     padding: spacing.lg,
-    gap: spacing.sm,
+    gap: spacing.sm - 2,
     ...shadows.card,
   },
   cardCompleted: {
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: radius.pill,
-    marginTop: 6,
+    marginTop: 5,
     marginRight: DOT_LANE - 8,
   },
   titleCheck: {
@@ -263,27 +263,34 @@ const styles = StyleSheet.create({
     backgroundColor: colors.success600,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 4,
+    marginTop: 3,
     marginRight: DOT_LANE - 12,
   },
+  // The itinerary title voice: a step below `headline` so most titles hold
+  // one line at phone widths, two at most — compact, still the card's lead.
   title: {
     ...typography.headline,
+    fontSize: 14,
+    lineHeight: 18,
     flex: 1,
     color: colors.textPrimary,
   },
   mutedText: {
     color: colors.textSecondary,
   },
+  // Wraps when room + duration + badge outgrow the card (long room names),
+  // dropping the badge to its own line instead of overflowing the surface.
   metaLine: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: spacing.sm,
+    gap: spacing.xs,
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: spacing.sm - 2,
     paddingLeft: DOT_LANE,
   },
   metaText: {
@@ -301,13 +308,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     paddingLeft: DOT_LANE,
-    marginTop: spacing.xs,
+    marginTop: 2,
   },
   speakerText: {
     flex: 1,
   },
+  // Secondary-strong: a step below the title so the two never compete.
   speakerName: {
-    ...typography.headline,
+    ...typography.footnote,
+    fontWeight: '600',
     color: colors.textPrimary,
   },
   speakerOrg: {

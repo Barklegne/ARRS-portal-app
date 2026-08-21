@@ -38,6 +38,15 @@ export const colors = {
   success600: '#2F855A',
   successSoft: '#E9F5EE',
 
+  // Explore category accents — icon seats and decorative washes on the four
+  // discovery tiles only. Never interactive, never a text colour, never a
+  // background outside those tiles. Blue tiles reuse blueMist/blue600.
+  tealSoft: '#E4F4F2',
+  teal600: '#1E7A72',
+  violetSoft: '#EEEDFA',
+  violet600: '#5C55A8',
+  goldSoft: '#F9F1DC',
+
   // Canvas & light surfaces
   paper: '#F8F9FB',
   /** Lower-canvas tone: a barely-warm paper the page settles into. */

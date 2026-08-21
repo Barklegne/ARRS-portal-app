@@ -43,9 +43,9 @@ interface FeaturedSessionsProps {
 
 /**
  * The dynamic hero: the attendee's actual Up Next session first, followed by
- * a small set of editorial picks. It advances slowly on its own, hands
- * control to the attendee at the first touch, and never behaves like a
- * marketing carousel — no loops of ads, no autoplay after interaction.
+ * a small set of editorial picks. It rotates slowly and continuously; a
+ * touch only pauses the rotation for one interval, so the attendee always
+ * has control without the hero ever going still.
  */
 export function FeaturedSessions({
   sessions,
@@ -61,8 +61,8 @@ export function FeaturedSessions({
   const scrollRef = useRef<Animated.ScrollView>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  // Auto-advance stops permanently once the attendee takes over.
-  const interacted = useRef(false);
+  // A touch pauses the rotation for one interval; it never stops for good.
+  const lastTouch = useRef(0);
   const indexRef = useRef(0);
 
   const scrollHandler = useAnimatedScrollHandler({
@@ -72,13 +72,14 @@ export function FeaturedSessions({
   });
 
   const handleBeginDrag = useCallback(() => {
-    interacted.current = true;
+    lastTouch.current = Date.now();
   }, []);
 
   const handleMomentumEnd = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const index = Math.round(event.nativeEvent.contentOffset.x / interval);
       indexRef.current = index;
+      lastTouch.current = Date.now();
       setActiveIndex(Math.max(0, Math.min(index, sessions.length - 1)));
     },
     [interval, sessions.length],
@@ -88,7 +89,9 @@ export function FeaturedSessions({
     if (reduceMotion || sessions.length < 2) return;
 
     const timer = setInterval(() => {
-      if (interacted.current) return;
+      // Give the attendee a full quiet interval after any touch before the
+      // rotation resumes from wherever they left it.
+      if (Date.now() - lastTouch.current < AUTO_ADVANCE_MS) return;
       const next = (indexRef.current + 1) % sessions.length;
       indexRef.current = next;
       setActiveIndex(next);
@@ -271,11 +274,12 @@ function FeaturedSessionCard({
         <View style={styles.divider} />
 
         <View style={styles.actionRow}>
+          {/* The one gold action in the app: the slide's highest-priority
+              contextual step, echoing the gold status flag above it. */}
           <Button
             label={session.primaryAction}
             icon={session.primaryAction.startsWith('Find') ? 'map-pin' : 'plus'}
-            variant="primary"
-            onDark
+            variant="gold"
             compact
             haptic
             onPress={onPrimaryAction}
