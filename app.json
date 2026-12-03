@@ -1,19 +1,20 @@
 {
   "expo": {
-    "name": "ARRS Portal",
-    "slug": "arrs-portal-mobile-app",
+    "name": "Meeting Portal 2027",
+    "slug": "meeting-portal-2027",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "arrs",
-    "userInterfaceStyle": "light",
-    "backgroundColor": "#F8F9FB",
+    "scheme": "meetingportal2027",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#070B12",
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "com.barklegne.meeting-portal-2027"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F8F9FB",
+        "backgroundColor": "#070B12",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
@@ -28,12 +29,14 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F8F9FB",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 96,
+          "backgroundColor": "#070B12",
+          "image": "./assets/images/brand/am27-logo-dark.png",
+          "imageWidth": 220,
           "resizeMode": "contain"
         }
-      ]
+      ],
+      "expo-web-browser",
+      "./plugins/withSceneLifecycle"
     ],
     "experiments": {
       "typedRoutes": true,

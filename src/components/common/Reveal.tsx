@@ -24,6 +24,11 @@ export function RevealProvider({ revealed, children }: { revealed: boolean; chil
   return <RevealContext.Provider value={revealed}>{children}</RevealContext.Provider>;
 }
 
+/** True once the splash has begun its exit — for effects that should start on reveal. */
+export function useRevealed(): boolean {
+  return useContext(RevealContext);
+}
+
 interface RevealProps {
   /** Position in the cascade; each step adds a small stagger delay. */
   index?: number;

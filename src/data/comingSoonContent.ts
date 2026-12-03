@@ -19,7 +19,7 @@ export interface ComingSoonEntry {
   description: string;
   /** "What to expect" rows. */
   highlights: { icon: ComingSoonIcon; label: string }[];
-  /** Availability line, e.g. "Opens April 12 with the meeting." */
+  /** Availability line, e.g. "Opens May 2 with the meeting." */
   note: string;
 }
 
@@ -28,7 +28,7 @@ export const comingSoonFallback: ComingSoonEntry = {
   accent: 'blue',
   title: 'Coming soon',
   description:
-    'This destination is part of the full ARRS 2026 meeting portal and is designed in a ' +
+    'This destination is part of the full ARRS 2027 meeting portal and is designed in a ' +
     'later phase of the prototype.',
   highlights: [
     { icon: 'star', label: 'Full meeting content and tools' },
@@ -44,7 +44,7 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
     accent: 'gold',
     title: 'ARRS Store',
     description:
-      'Part of the official ARRS 2026 Pittsburgh collection, available at the meeting ' +
+      'Part of the official ARRS 2027 Denver collection, available at the meeting ' +
       'and online.',
     highlights: [
       { icon: 'tag', label: 'Sizes, colors, and availability' },
@@ -64,12 +64,12 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
       { icon: 'mic', label: '14 speakers, from evidence to deployment' },
       { icon: 'monitor', label: 'Related online posters and abstracts' },
     ],
-    note: 'Topic hubs open April 12 with the meeting.',
+    note: 'Topic hubs open May 2 with the meeting.',
   },
   'explore-all': {
     icon: 'compass',
     accent: 'blue',
-    title: 'All of ARRS 2026',
+    title: 'All of ARRS 2027',
     description:
       'The complete meeting catalog — browse every destination, track, and content ' +
       'type from a single directory.',
@@ -85,14 +85,14 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
     accent: 'blue',
     title: 'Sessions',
     description:
-      'The full ARRS 2026 program: search and filter 412 sessions by day, track, ' +
+      'The full ARRS 2027 program: search and filter 412 sessions by day, track, ' +
       'format, and CME credit — then send them straight to your schedule.',
     highlights: [
       { icon: 'star', label: 'Filter by track, format, and credit' },
       { icon: 'calendar', label: 'One-tap add to My Schedule' },
       { icon: 'mic', label: 'Live Q&A in supported rooms' },
     ],
-    note: 'The session catalog opens April 12 with the meeting.',
+    note: 'The session catalog opens May 2 with the meeting.',
   },
   'cat-posters': {
     icon: 'monitor',
@@ -106,7 +106,7 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
       { icon: 'users', label: 'Direct author Q&A' },
       { icon: 'star', label: 'Save collections for later reading' },
     ],
-    note: 'Posters publish April 12 and remain available on demand.',
+    note: 'Posters publish May 2 and remain available on demand.',
   },
   'cat-speakers': {
     icon: 'users',
@@ -148,7 +148,7 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
       { icon: 'trending-up', label: 'Live attendee leaderboard' },
       { icon: 'award', label: 'Expert walkthrough after each reveal' },
     ],
-    note: 'The first case unlocks April 12 at 7:00 AM.',
+    note: 'The first case unlocks May 2 at 7:00 AM.',
   },
   recommendations: {
     icon: 'star',
@@ -176,7 +176,7 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
       { icon: 'book-open', label: 'Full posters behind every entry' },
       { icon: 'star', label: 'Save anything to read later' },
     ],
-    note: 'Rankings go live April 12 with the meeting.',
+    note: 'Rankings go live May 2 with the meeting.',
   },
   'speakers-all': {
     icon: 'mic',
@@ -228,7 +228,7 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
       'This year’s honorees — gold medalists, distinguished educators, and the ' +
       'resident and fellow award winners, with citations and ceremony times.',
     highlights: [
-      { icon: 'award', label: '2026 Gold Medal recipients' },
+      { icon: 'award', label: '2027 Gold Medal recipients' },
       { icon: 'users', label: 'Resident & fellow research awards' },
       { icon: 'calendar', label: 'Ceremony times in your schedule' },
     ],
@@ -239,7 +239,7 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
     accent: 'teal',
     title: 'Sponsors',
     description:
-      'The companies supporting ARRS 2026 — booth locations, in-app materials, and ' +
+      'The companies supporting ARRS 2027 — booth locations, in-app materials, and ' +
       'the technical exhibit floorplan.',
     highlights: [
       { icon: 'briefcase', label: 'Exhibitor directory with booths' },
@@ -260,7 +260,7 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
       { icon: 'file-text', label: 'Downloadable transcript & certificates' },
       { icon: 'trending-up', label: 'Progress toward your 32-credit goal' },
     ],
-    note: 'Claiming opens April 12 with the meeting.',
+    note: 'Claiming opens May 2 with the meeting.',
   },
   'more-donors': {
     icon: 'heart',
@@ -274,6 +274,6 @@ export const comingSoonContent: Record<string, ComingSoonEntry> = {
       { icon: 'award', label: 'Scholarships your gifts made possible' },
       { icon: 'star', label: 'Ways to give during the meeting' },
     ],
-    note: 'The 2026 honor roll publishes at the opening ceremony.',
+    note: 'The 2027 honor roll publishes at the opening ceremony.',
   },
 };

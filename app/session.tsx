@@ -16,7 +16,7 @@ import type { ScheduleSession } from '@/types/meeting';
 type FeatherName = React.ComponentProps<typeof Feather>['name'];
 
 const FALLBACK_DESCRIPTION =
-  'A focused ARRS 2026 session. The full abstract, learning objectives, and faculty ' +
+  'A focused ARRS 2027 session. The full abstract, learning objectives, and faculty ' +
   'disclosures will appear here when the meeting program is finalized.';
 
 /**

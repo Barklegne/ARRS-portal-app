@@ -1,6 +1,4 @@
 import { useEffect } from 'react';
-import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text } from 'react-native';
 import Animated, {
   runOnJS,
@@ -11,18 +9,22 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SplashWordmark } from '@/components/splash/SplashWordmark';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { colors, easings, spacing, typography } from '@/theme';
-import type { Meeting } from '@/types/meeting';
 
-import splashBackground from '@/assets/images/splash-background.png';
+import { BrandLogo } from '@/components/portal/BrandLogo';
+import { SplashBackdrop } from '@/components/splash/SplashBackdrop';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { useThemedStyles } from '@/preferences/PreferencesProvider';
+import { easings, spacing } from '@/theme';
+import { text } from '@/theme/fonts';
+import type { Palette } from '@/theme/palettes';
+import type { MeetingEdition } from '@/types/portal';
 
 /**
  * Timeline, in milliseconds.
  *
- * Entry: the Pittsburgh atmosphere settles first, the lockup cascades onto
- * it, the event identity follows, and the footer signature closes the scene.
+ * Entry: the night-sky atmosphere settles first, the ARRS Denver mark rises
+ * onto it, the event identity follows, and the footer signature closes the
+ * scene.
  *
  * Exit — the signature part: this is a handoff, not a cut. `onExitStart`
  * fires the moment the exit begins so Home's cascade is already running
@@ -45,7 +47,7 @@ const TIMELINE = {
 const REDUCED_TIMELINE = { hold: 1400, exit: 280 } as const;
 
 interface BrandedSplashProps {
-  meeting: Meeting;
+  meeting: MeetingEdition;
   /** Fired as the exit begins — Home starts its entry cascade on this. */
   onExitStart: () => void;
   /** Fired once the exit has finished and the splash can unmount. */
@@ -55,6 +57,7 @@ interface BrandedSplashProps {
 export function BrandedSplash({ meeting, onExitStart, onFinish }: BrandedSplashProps) {
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
+  const styles = useThemedStyles(makeStyles);
 
   const backdrop = useSharedValue(0);
   const branding = useSharedValue(0);
@@ -116,13 +119,18 @@ export function BrandedSplash({ meeting, onExitStart, onFinish }: BrandedSplashP
     // Shared values are stable; the sequence runs once on mount.
   }, [backdrop, branding, canvasExit, contentExit, event, footer, onExitStart, onFinish, reduceMotion]);
 
-  // Atmosphere settles with a slow zoom-out and the faintest rise; it
-  // dissolves first on exit.
+  // Atmosphere settles with a slow zoom-out; it dissolves first on exit.
   const backdropStyle = useAnimatedStyle(() => ({
     opacity: backdrop.value * (1 - contentExit.value),
+    transform: reduceMotion ? [] : [{ scale: 1.08 - backdrop.value * 0.08 }],
+  }));
+
+  // The mark settles from a slightly smaller scale with a short rise.
+  const logoStyle = useAnimatedStyle(() => ({
+    opacity: branding.value,
     transform: reduceMotion
       ? []
-      : [{ scale: 1.05 - backdrop.value * 0.05 }, { translateY: (1 - backdrop.value) * 12 }],
+      : [{ scale: 0.9 + branding.value * 0.1 }, { translateY: (1 - branding.value) * 10 }],
   }));
 
   const eventStyle = useAnimatedStyle(() => ({
@@ -135,8 +143,8 @@ export function BrandedSplash({ meeting, onExitStart, onFinish }: BrandedSplashP
     transform: reduceMotion ? [] : [{ translateY: (1 - footer.value) * 6 }],
   }));
 
-  // The paper canvas and the lockup leave last, lifting gently away as Home
-  // rises into place underneath — the two motions read as one gesture.
+  // The canvas and the lockup leave last, lifting gently away as Home rises
+  // into place underneath — the two motions read as one gesture.
   const canvasStyle = useAnimatedStyle(() => ({
     opacity: 1 - canvasExit.value,
   }));
@@ -149,104 +157,70 @@ export function BrandedSplash({ meeting, onExitStart, onFinish }: BrandedSplashP
     <Animated.View
       style={[styles.container, canvasStyle]}
       accessibilityViewIsModal
-      accessibilityLabel={`ARRS Portal. ${meeting.edition}, ${meeting.city}, ${meeting.dateRange}`}
+      accessibilityLabel={`${meeting.portalName}. ${meeting.shortName} ${meeting.title}, ${meeting.city}, ${meeting.dateRange}`}
     >
-      <Animated.View style={[StyleSheet.absoluteFill, backdropStyle]}>
-        <Image
-          source={splashBackground}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          accessible={false}
-          pointerEvents="none"
-        />
-        {/* Atmosphere: keeps the upper half a clean field for the lockup and
-            lets the artwork emerge from the lower half instead of shouting. */}
-        <LinearGradient
-          colors={[colors.paper, 'rgba(248, 249, 251, 0.94)', 'rgba(248, 249, 251, 0.55)', 'rgba(248, 249, 251, 0)']}
-          locations={[0, 0.36, 0.52, 0.68]}
-          style={StyleSheet.absoluteFill}
-          pointerEvents="none"
-        />
+      <Animated.View style={[StyleSheet.absoluteFill, backdropStyle]} pointerEvents="none">
+        <SplashBackdrop />
       </Animated.View>
 
       <Animated.View style={[styles.content, lockupStyle]} pointerEvents="none">
-        <SplashWordmark progress={branding} reduceMotion={!!reduceMotion} />
+        <Animated.View style={logoStyle}>
+          <BrandLogo width={232} />
+        </Animated.View>
 
         <Animated.View style={[styles.event, eventStyle]}>
-          <Text style={styles.eventEdition}>{meeting.edition}</Text>
-          <Text style={styles.eventDetail}>
-            {meeting.city}
-            <Text style={styles.eventDot}>{'  ·  '}</Text>
-            {meeting.dateRange}
-          </Text>
+          {/* The logo carries the city and dates; the splash adds only the portal's name. */}
+          <Text style={styles.portalName}>{meeting.portalName}</Text>
         </Animated.View>
       </Animated.View>
 
-      {/* The finishing moment: the society's promise, held quietly at the
-          bottom edge. Gold appears here only as the two separating points. */}
       <Animated.View
         style={[styles.footer, { paddingBottom: insets.bottom + spacing['2xl'] }, footerStyle]}
         pointerEvents="none"
       >
         <Text style={styles.footerText}>
-          Connect<Text style={styles.footerDot}>{'  ·  '}</Text>Learn
-          <Text style={styles.footerDot}>{'  ·  '}</Text>Advance
+          Connect<Text style={styles.eventDot}>{'  ·  '}</Text>Learn
+          <Text style={styles.eventDot}>{'  ·  '}</Text>Advance
         </Text>
       </Animated.View>
     </Animated.View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: colors.paper,
-  },
-  content: {
-    flex: 1,
-    alignItems: 'center',
-    // One centre of gravity in the upper-middle of the screen; the lower
-    // half belongs to the artwork and the footer signature.
-    paddingTop: '27%',
-  },
-  event: {
-    alignItems: 'center',
-    marginTop: spacing['4xl'],
-  },
-  eventEdition: {
-    ...typography.title2,
-    fontSize: 18,
-    lineHeight: 24,
-    letterSpacing: -0.1,
-    color: colors.textPrimary,
-  },
-  eventDetail: {
-    ...typography.footnote,
-    fontSize: 13.5,
-    lineHeight: 19,
-    letterSpacing: 0.2,
-    color: colors.textSecondary,
-    marginTop: 6,
-  },
-  eventDot: {
-    color: colors.gold600,
-  },
-  footer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    alignItems: 'center',
-  },
-  footerText: {
-    ...typography.label,
-    fontSize: 12.5,
-    letterSpacing: 1,
-    fontWeight: '500',
-    color: colors.textSecondary,
-    opacity: 0.9,
-  },
-  footerDot: {
-    color: colors.gold600,
-  },
-});
+const makeStyles = (c: Palette) =>
+  StyleSheet.create({
+    container: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: c.bg,
+    },
+    content: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingBottom: '12%',
+    },
+    event: {
+      alignItems: 'center',
+      marginTop: spacing['3xl'],
+    },
+    portalName: {
+      ...text.title3,
+      fontSize: 19,
+      lineHeight: 24,
+      color: c.text,
+    },
+    eventDot: {
+      color: c.accentText,
+    },
+    footer: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 0,
+      alignItems: 'center',
+    },
+    footerText: {
+      ...text.eyebrow,
+      color: c.textTertiary,
+    },
+  });

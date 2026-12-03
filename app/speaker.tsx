@@ -106,7 +106,7 @@ export default function SpeakerScreen() {
 
         {sessions.length > 0 && (
           <Reveal index={1}>
-            <Text style={styles.sectionHeading}>Speaking at ARRS 2026</Text>
+            <Text style={styles.sectionHeading}>Speaking at ARRS 2027</Text>
             <View style={styles.sessionGroup}>
               {sessions.map((entry, index) => (
                 <SessionRow

@@ -38,10 +38,10 @@ export const scheduleContent: ScheduleContent = {
 
   days: [
     {
-      id: 'sun-12',
+      id: 'sun-2',
       weekday: 'Sun',
-      dayOfMonth: 12,
-      title: 'Sunday, April 12',
+      dayOfMonth: 2,
+      title: 'Sunday, May 2',
       sessions: [
         {
           id: 'sch-sun-1',
@@ -82,10 +82,10 @@ export const scheduleContent: ScheduleContent = {
       ],
     },
     {
-      id: 'mon-13',
+      id: 'mon-3',
       weekday: 'Mon',
-      dayOfMonth: 13,
-      title: 'Monday, April 13',
+      dayOfMonth: 3,
+      title: 'Monday, May 3',
       sessions: [
         {
           id: 'sch-mon-1',
@@ -138,10 +138,10 @@ export const scheduleContent: ScheduleContent = {
       ],
     },
     {
-      id: 'tue-14',
+      id: 'tue-4',
       weekday: 'Tue',
-      dayOfMonth: 14,
-      title: 'Tuesday, April 14',
+      dayOfMonth: 4,
+      title: 'Tuesday, May 4',
       sessions: [
         {
           id: 'sch-tue-1',
@@ -194,10 +194,10 @@ export const scheduleContent: ScheduleContent = {
       ],
     },
     {
-      id: 'wed-15',
+      id: 'wed-5',
       weekday: 'Wed',
-      dayOfMonth: 15,
-      title: 'Wednesday, April 15',
+      dayOfMonth: 5,
+      title: 'Wednesday, May 5',
       sessions: [
         {
           id: 'sch-wed-1',

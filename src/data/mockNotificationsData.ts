@@ -35,7 +35,7 @@ export const notificationItems: NotificationItem[] = [
   },
   {
     id: 'notif-posters',
-    eyebrow: 'ARRS 2026',
+    eyebrow: 'ARRS 2027',
     title: 'New posters available',
     detail: 'New posters are now available to explore.',
     icon: 'layers',

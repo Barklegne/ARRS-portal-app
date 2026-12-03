@@ -1,7 +1,7 @@
 import type { HomeContent } from '@/types/meeting';
 
 /**
- * Prototype content for the ARRS 2026 Annual Meeting Portal.
+ * Prototype content for the ARRS 2027 Annual Meeting Portal.
  *
  * This stands in for the meeting API. It is shaped exactly like the response a
  * `GET /home` endpoint would return, so swapping in a real fetch is a change to
@@ -9,17 +9,17 @@ import type { HomeContent } from '@/types/meeting';
  */
 export const homeContent: HomeContent = {
   // The product: the persistent masthead and splash identify the portal;
-  // "ARRS 2026" below names the current event hosted inside it.
+  // "ARRS 2027" below names the current event hosted inside it.
   portal: {
     name: 'ARRS Portal',
   },
 
   meeting: {
-    name: 'ARRS 2026',
-    edition: '2026 Annual Meeting',
-    city: 'Pittsburgh',
-    dateRange: 'April 12–15',
-    dayLabel: 'Wednesday · Day 2 in Pittsburgh',
+    name: 'ARRS 2027',
+    edition: '2027 Annual Meeting',
+    city: 'Denver',
+    dateRange: 'May 2–5',
+    dayLabel: 'Monday · Day 2 in Denver',
   },
 
   attendee: {

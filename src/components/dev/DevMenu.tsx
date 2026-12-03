@@ -11,16 +11,18 @@ import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BottomSheet } from '@/components/common/BottomSheet';
-import { colors, radius, spacing, typography } from '@/theme';
+import { useTheme, useThemedStyles } from '@/preferences/PreferencesProvider';
+import { radius, spacing } from '@/theme';
+import { text } from '@/theme/fonts';
+import type { Palette } from '@/theme/palettes';
 
 type FeatherName = React.ComponentProps<typeof Feather>['name'];
 
 /**
  * Development-only navigation sheet.
  *
- * There is no visible chrome: the entry point is a long-press on the ARRS
- * mark in the Home header (marked by a 4px dot only in dev builds). The menu
- * itself is the app's standard bottom sheet, so the debug surface doubles as
+ * The entry point is the "Developer menu" row on the More tab, shown only in
+ * dev builds. The menu itself is the app's standard bottom sheet, so the debug surface doubles as
  * the reference implementation of the sheet pattern. In release builds the
  * provider renders nothing and `open` is a no-op.
  */
@@ -62,13 +64,15 @@ function DevSheet({
   onReplaySplash: () => void;
 }) {
   const router = useRouter();
+  const { c } = useTheme();
+  const styles = useThemedStyles(makeStyles);
 
   const destinations: { label: string; icon: FeatherName; go: () => void }[] = [
     { label: 'Replay splash', icon: 'refresh-cw', go: onReplaySplash },
     { label: 'Home', icon: 'home', go: () => router.navigate('/') },
     { label: 'Schedule', icon: 'calendar', go: () => router.navigate('/schedule') },
     { label: 'Explore', icon: 'compass', go: () => router.navigate('/explore') },
-    { label: 'Store', icon: 'shopping-bag', go: () => router.navigate('/store') },
+    { label: 'More', icon: 'grid', go: () => router.navigate('/more') },
   ];
 
   return (
@@ -89,7 +93,7 @@ function DevSheet({
             accessibilityRole="button"
             accessibilityLabel={label}
           >
-            <Feather name={icon} size={17} color={colors.textSecondary} />
+            <Feather name={icon} size={17} color={c.textSecondary} />
             <Text style={styles.rowLabel}>{label}</Text>
           </Pressable>
         ))}
@@ -98,28 +102,29 @@ function DevSheet({
   );
 }
 
-const styles = StyleSheet.create({
-  group: {
-    backgroundColor: colors.mist,
-    borderRadius: radius.md,
-    overflow: 'hidden',
-  },
-  row: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    paddingHorizontal: spacing.lg,
-  },
-  rowDivider: {
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.hairline,
-  },
-  rowPressed: {
-    backgroundColor: colors.mistPressed,
-  },
-  rowLabel: {
-    ...typography.body,
-    color: colors.textPrimary,
-  },
-});
+const makeStyles = (c: Palette) =>
+  StyleSheet.create({
+    group: {
+      backgroundColor: c.surfaceRaised,
+      borderRadius: radius.md,
+      overflow: 'hidden',
+    },
+    row: {
+      minHeight: 48,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingHorizontal: spacing.lg,
+    },
+    rowDivider: {
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: c.border,
+    },
+    rowPressed: {
+      backgroundColor: c.surfacePressed,
+    },
+    rowLabel: {
+      ...text.body,
+      color: c.text,
+    },
+  });

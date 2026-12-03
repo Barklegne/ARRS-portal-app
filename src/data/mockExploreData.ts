@@ -36,7 +36,7 @@ const speakers = {
 
 export const exploreContent: ExploreContent = {
   title: 'Explore',
-  subtitle: 'Discover everything at ARRS 2026',
+  subtitle: 'Discover everything at ARRS 2027',
   searchPlaceholder: 'Search sessions, speakers, posters…',
 
   topics: [
@@ -118,7 +118,7 @@ export const exploreContent: ExploreContent = {
       description:
         'A case-first walk through the acute abdomen: appendicitis mimics, bowel ' +
         'ischemia patterns, and the CT findings that change management in the first hour.',
-      dayTitle: 'Wednesday, April 15',
+      dayTitle: 'Wednesday, May 5',
       meta: ['2:30 PM', 'Room 204'],
     },
     {
@@ -135,7 +135,7 @@ export const exploreContent: ExploreContent = {
       description:
         'Where AI assistance is already earning its place in abdominal CT — triage, ' +
         'lesion detection, and protocoling — and where the evidence still falls short.',
-      dayTitle: 'Thursday, April 16',
+      dayTitle: 'Thursday, May 6',
       meta: ['Tomorrow', '11:00 AM'],
     },
     {
@@ -152,8 +152,8 @@ export const exploreContent: ExploreContent = {
       description:
         'Hepatobiliary contrast agents, LI-RADS updates, and the sequences that ' +
         'separate the lesions you can dismiss from the ones you cannot.',
-      dayTitle: 'Thursday, April 16',
-      meta: ['Thu, Apr 16', '9:15 AM'],
+      dayTitle: 'Thursday, May 6',
+      meta: ['Thu, May 6', '9:15 AM'],
     },
   ],
 

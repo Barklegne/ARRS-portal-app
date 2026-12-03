@@ -21,7 +21,7 @@ export interface SpeakerProfile {
 }
 
 const FALLBACK_BIO =
-  'Faculty member presenting at the ARRS 2026 Annual Meeting. The full biography, ' +
+  'Faculty member presenting at the ARRS 2027 Annual Meeting. The full biography, ' +
   'disclosures, and publication list will appear when the meeting program is finalized.';
 
 export const speakerProfiles: SpeakerProfile[] = [
@@ -104,7 +104,7 @@ export function findSpeakerProfile(name?: string): {
 
   const profile = speakerProfiles.find((entry) => entry.name === name) ?? {
     name: name ?? 'ARRS Faculty',
-    specialty: 'ARRS 2026 Faculty',
+    specialty: 'ARRS 2027 Faculty',
     posterCount: 0,
     bio: FALLBACK_BIO,
   };

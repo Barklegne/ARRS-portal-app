@@ -2,7 +2,7 @@ import type { ImageSourcePropType } from 'react-native';
 import type { Href } from 'expo-router';
 
 /**
- * Domain model for the ARRS 2026 Annual Meeting Portal.
+ * Domain model for the ARRS 2027 Annual Meeting Portal.
  *
  * Every image on a model is optional: the prototype renders a designed
  * fallback wherever final artwork has not been supplied, so dropping in the
@@ -11,7 +11,7 @@ import type { Href } from 'expo-router';
 
 /**
  * The product itself. "ARRS Portal" is the application; a Meeting (like
- * "ARRS 2026") is the current event hosted inside it — the masthead and
+ * "ARRS 2027") is the current event hosted inside it — the masthead and
  * splash identify the portal, event surfaces identify the meeting.
  */
 export interface Portal {
@@ -20,14 +20,14 @@ export interface Portal {
 }
 
 export interface Meeting {
-  /** Display name, e.g. "ARRS 2026". */
+  /** Display name, e.g. "ARRS 2027". */
   name: string;
-  /** Long-form edition title for the splash, e.g. "2026 Annual Meeting". */
+  /** Long-form edition title for the splash, e.g. "2027 Annual Meeting". */
   edition: string;
   city: string;
-  /** Pre-formatted date range, e.g. "April 12–15". */
+  /** Pre-formatted date range, e.g. "May 2–5". */
   dateRange: string;
-  /** Contextual line for the greeting, e.g. "Wednesday · Day 2 in Pittsburgh". */
+  /** Contextual line for the greeting, e.g. "Monday · Day 2 in Denver". */
   dayLabel: string;
 }
 
@@ -139,7 +139,7 @@ export interface StoreProduct {
 
 /** The store's hero merchandise item — the editorial feature card. */
 export interface StoreFeaturedProduct extends StoreProduct {
-  /** Small gold-accented collection label ("ARRS 2026 COLLECTION"). */
+  /** Small gold-accented collection label ("ARRS 2027 COLLECTION"). */
   eyebrow: string;
   ctaLabel: string;
 }
@@ -151,7 +151,7 @@ export interface StoreContent {
   featured: StoreFeaturedProduct;
   collectionTitle: string;
   products: StoreProduct[];
-  /** The closing exclusivity note ("ARRS 2026 · Pittsburgh"). */
+  /** The closing exclusivity note ("ARRS 2027 · Denver"). */
   footer: { line: string; note: string };
 }
 
@@ -237,7 +237,7 @@ export interface ScheduleDay {
   weekday: string;
   /** Day-of-month numeral for the day selector, e.g. 15. */
   dayOfMonth: number;
-  /** Editorial header, e.g. "Wednesday, April 15". */
+  /** Editorial header, e.g. "Wednesday, May 5". */
   title: string;
   /** Chronological order. */
   sessions: ScheduleSession[];
@@ -313,7 +313,7 @@ export interface CaseChallengeTeaser {
  * session so the shared Session Details screen renders it unchanged.
  */
 export interface ExploreRecommendedSession extends ScheduleSession {
-  /** Editorial day line for the details screen, e.g. "Wednesday, April 15". */
+  /** Editorial day line for the details screen, e.g. "Wednesday, May 5". */
   dayTitle: string;
   /** Pre-formatted card meta pair, e.g. ["2:30 PM", "Room 204"]. */
   meta: [string, string];
